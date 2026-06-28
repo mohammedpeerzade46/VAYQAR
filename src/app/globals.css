@@ -1,0 +1,474 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-playfair);
+
+  /* Material Symbols Font */
+  --font-material: 'Material Symbols Outlined';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Custom Luxury Aesthetic Colors */
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-surface-dim: var(--surface-dim);
+  --color-inverse-surface: var(--inverse-surface);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Core Shadcn variables mapped to the luxury theme */
+  --background: #fff8f1;
+  --foreground: #1e1b15;
+  --card: #ffffff;
+  --card-foreground: #1e1b15;
+  --popover: #fff8f1;
+  --popover-foreground: #1e1b15;
+  
+  --primary: #755b00;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #eae1da;
+  --secondary-foreground: #69635e;
+  
+  --muted: #f5ede2;
+  --muted-foreground: #7e7665;
+  
+  --accent: #eae1da;
+  --accent-foreground: #1e1b15;
+  
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  
+  --border: #d0c5b2;
+  --input: #e9e1d7;
+  --ring: #c9a84c;
+  
+  --chart-1: #c9a84c;
+  --chart-2: #69635e;
+  --chart-3: #755b00;
+  --chart-4: #4d5a98;
+  --chart-5: #ba1a1a;
+  
+  --radius: 0.5rem;
+  
+  --sidebar: #f5ede2;
+  --sidebar-foreground: #1e1b15;
+  --sidebar-primary: #755b00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eae1da;
+  --sidebar-accent-foreground: #1e1b15;
+  --sidebar-border: #d0c5b2;
+  --sidebar-ring: #c9a84c;
+
+  /* Additional Custom Colors */
+  --primary-container: #c9a84c;
+  --on-primary-container: #503d00;
+  --primary-fixed: #ffe08f;
+  --surface-dim: #e0d9ce;
+  --inverse-surface: #343029;
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #F5F5F5;
+  --card: #181818;
+  --card-foreground: #F5F5F5;
+  --popover: #181818;
+  --popover-foreground: #F5F5F5;
+  
+  --primary: #FF8A00;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #2A2A2A;
+  --secondary-foreground: #D1D5DB;
+  
+  --muted: #1F1F1F;
+  --muted-foreground: #D1D5DB;
+  
+  --accent: #2A2A2A;
+  --accent-foreground: #F5F5F5;
+  
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.05);
+  --ring: #FF8A00;
+  
+  --chart-1: #FF8A00;
+  --chart-2: #cdc5bf;
+  --chart-3: #e6c364;
+  --chart-4: #9ba8eb;
+  --chart-5: #ffdad6;
+  
+  --sidebar: #111111;
+  --sidebar-foreground: #F5F5F5;
+  --sidebar-primary: #FF8A00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2A2A2A;
+  --sidebar-accent-foreground: #F5F5F5;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #FF8A00;
+
+  /* Additional Custom Colors */
+  --primary-container: #472600;
+  --on-primary-container: #ffb86b;
+  --primary-fixed: #ffb86b;
+  --surface-dim: #0a0a0a;
+  --inverse-surface: #e5e5e5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide Scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Luxury Targeted Transitions — applied only to interactive elements, NOT globally */
+a, button, [role="button"], .transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* GPU Acceleration for animated hero elements */
+.hero-dish-image,
+.hero-popup-card,
+.hero-steam {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Luxury Aesthetic Utilities */
+.shadow-luxury {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03), 
+              0 1px 3px rgba(0, 0, 0, 0.02),
+              inset 0 0 20px rgba(201, 168, 76, 0.02);
+}
+
+.dark .shadow-luxury {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), 
+              0 2px 10px rgba(0, 0, 0, 0.15),
+              inset 0 0 25px rgba(255, 138, 0, 0.02);
+}
+
+.text-gold {
+  color: var(--color-ring);
+}
+
+.border-gold {
+  border-color: rgba(201, 168, 76, 0.3);
+}
+
+.border-gold-hover:hover {
+  border-color: var(--color-ring);
+}
+
+/* ── Hero CSS Animations (GPU-composited: transform/opacity only) ── */
+
+@keyframes dishFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+
+/* Ambient accent icons — simple vertical float, no rotation (avoids repaint) */
+@keyframes ambient-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+
+.animate-ambient-float-slow {
+  animation: ambient-float 7s ease-in-out infinite;
+}
+
+.animate-ambient-float-medium {
+  animation: ambient-float 5s ease-in-out infinite;
+}
+
+@keyframes gold-glow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.05);
+  }
+}
+
+.animate-gold-glow {
+  animation: gold-glow 6s infinite ease-in-out;
+}
+
+/* Custom Letter Reveal Delay classes */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ════════════════════════════════════════════════════════════
+   LUXURY MENU BOOK — EDITORIAL THEME SYSTEM
+   Font mappings for menu-specific editorial typography
+   ════════════════════════════════════════════════════════════ */
+
+.menu-font-heading {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+.menu-font-body {
+  font-family: var(--font-inter), 'Inter', 'Manrope', system-ui, sans-serif;
+}
+
+/* ─── LIGHT MENU PAPER (used when website is in Dark Mode) ─── */
+/* Warm ivory parchment with subtle cross-lighting and page grain */
+.menu-paper-light {
+  background-color: #F5EFE6;
+  background-image:
+    /* Warm paper grain overlay */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E"),
+    /* Warm ambient centre-glow — simulates held-up paper light */
+    radial-gradient(ellipse 80% 70% at 50% 45%, #FDF8F0 0%, #F5EFE6 55%, #EFE7DA 100%);
+  color: #2A2118;
+}
+
+.menu-paper-light-left {
+  background-color: #F5EFE6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E"),
+    /* Left page: slightly darker on binding edge, lighter toward outer margin */
+    linear-gradient(to right, #E8DFD1 0%, #EFE7DA 18%, #F5EFE6 55%, #FAF5EC 100%);
+  color: #2A2118;
+}
+
+.menu-paper-light-right {
+  background-color: #F5EFE6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E"),
+    /* Right page: lighter on binding edge, warmer toward outer margin */
+    linear-gradient(to left, #E8DFD1 0%, #EFE7DA 18%, #F5EFE6 55%, #FAF5EC 100%);
+  color: #2A2118;
+}
+
+/* ─── DARK MENU PAPER (used when website is in Light Mode) ─── */
+/* Charcoal matte with cinematic ambient warm glow */
+.menu-paper-dark {
+  background-color: #1A1A1A;
+  background-image:
+    /* Fine matte grain / leather micro-texture */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E"),
+    /* Warm gold ambient centre spotlight */
+    radial-gradient(ellipse 70% 60% at 50% 40%, #221E18 0%, #1A1A1A 50%, #121212 100%);
+  color: #F5E6C8;
+}
+
+.menu-paper-dark-left {
+  background-color: #1A1A1A;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E"),
+    linear-gradient(to right, #0D0D0D 0%, #141414 15%, #1A1A1A 50%, #1E1C18 100%);
+  color: #F5E6C8;
+}
+
+.menu-paper-dark-right {
+  background-color: #1A1A1A;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E"),
+    linear-gradient(to left, #0D0D0D 0%, #141414 15%, #1A1A1A 50%, #1E1C18 100%);
+  color: #F5E6C8;
+}
+
+/* ─── LUXURY BOOK COVER — LIGHT (Ivory cream, handcrafted) ─── */
+.menu-cover-light {
+  background-color: #EDE3D6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E"),
+    linear-gradient(145deg, #F5EFE6 0%, #EDE3D6 40%, #E0D4C0 100%);
+  border-color: #C6A15B;
+}
+
+/* ─── LUXURY BOOK COVER — DARK (Deep charcoal leather) ─── */
+.menu-cover-dark {
+  background-color: #111111;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E"),
+    url("https://www.transparenttextures.com/patterns/leather.png"),
+    linear-gradient(145deg, #1E1E1E 0%, #141414 40%, #0D0D0D 100%);
+  border-color: #C6A15B;
+}
+
+/* ─── SHARED MENU GOLD ACCENT TOKENS ─── */
+.menu-gold { color: #C6A15B; }
+.menu-gold-warm { color: #D4A373; }
+.menu-gold-border { border-color: #C6A15B; }
+.menu-gold-border-soft { border-color: rgba(198,161,91,0.3); }
+
+/* ─── THIN GOLD ORNAMENTAL DIVIDER ─── */
+.menu-gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C6A15B88, #D4A37388, #C6A15B88, transparent);
+  margin: 0.5rem 0;
+}
+
+/* ─── ORNAMENTAL CORNER FRAMES ─── */
+.menu-corner-tl::before,
+.menu-corner-tl::after {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px;
+}
+.menu-corner-tl::before { width: 14px; height: 1px; background: #C6A15B88; }
+.menu-corner-tl::after  { width: 1px; height: 14px; background: #C6A15B88; }
+
+/* ─── CHEF RECOMMENDATION BADGE ─── */
+.menu-chef-badge {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #C6A15B;
+  border: 1px solid rgba(198,161,91,0.35);
+  border-radius: 2px;
+  padding: 1px 6px;
+  display: inline-block;
+  line-height: 1.6;
+}
+
+/* ─── MENU KEYFRAME ANIMATIONS ─── */
+
+@keyframes menuHintGlow {
+  0%, 100% { box-shadow: 0 0 8px 1px rgba(198,161,91,0.15); }
+  50%       { box-shadow: 0 0 18px 4px rgba(198,161,91,0.35); }
+}
+
+@keyframes tapBounce {
+  0%, 100% { transform: translateY(0px) rotate(-10deg); }
+  40%       { transform: translateY(-4px) rotate(10deg); }
+  70%       { transform: translateY(-2px) rotate(-5deg); }
+}
+
+@keyframes shimmerText {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes menuPageSettle {
+  0%   { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.menu-page-enter {
+  animation: menuPageSettle 0.4s ease-out both;
+}
+
+/* Global Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Safe Area Insets for Mobile */
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pl-safe { padding-left: env(safe-area-inset-left); }
+.pr-safe { padding-right: env(safe-area-inset-right); }
+.min-h-screen-safe { min-height: calc(100vh - env(safe-area-inset-bottom) - env(safe-area-inset-top)); }
+
+
+/* Luxury Landing Page Background - Visual Continuity */
+.luxury-landing-bg {
+  background-color: #F5EFE6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 80% at 50% 15%, #FDF8F0 0%, #F5EFE6 60%, #E8DFD1 100%);
+  transition: background-color 0.5s ease;
+}
+
+.dark .luxury-landing-bg {
+  background-color: #121212;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 80% at 50% 15%, #1A1815 0%, #121212 60%, #0A0A0A 100%);
+}
